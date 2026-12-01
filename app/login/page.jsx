@@ -23,7 +23,7 @@ export default async function LoginPage({ searchParams }) {
         {error && <p className="error" role="alert">Das Passwort stimmt nicht. Versuch es noch einmal.</p>}
         <button type="submit" className="btn">Zum Shop</button>
       </form>
-      <p className="note">Nur für Eltern und Trainer der TSV Kastl Jugend</p>
+      <p className="note">Servus - Nur für Eltern und Trainer der TSV Kastl Jugend</p>
     </main>
   );
 }
