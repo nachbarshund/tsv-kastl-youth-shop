@@ -4,6 +4,7 @@ import { listOrders, storageConfigured } from '../../lib/orders';
 import { euro, getProduct } from '../../lib/products';
 import { BackBar } from '../../components/TopBar';
 import OrdersTable from '../../components/OrdersTable';
+import DeleteAllOrders from '../../components/DeleteAllOrders';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin', robots: { index: false, follow: false } };
@@ -70,6 +71,7 @@ export default async function Admin() {
 
       <h2 className="h2">Alle Bestellungen</h2>
       <OrdersTable orders={rows} />
+      {!error && orders.length > 0 && <DeleteAllOrders count={orders.length} />}
       <div style={{ height: 24 }} />
     </>
   );

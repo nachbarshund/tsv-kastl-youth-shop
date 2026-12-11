@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { euro } from '../../lib/products';
+import { euro, DEADLINE } from '../../lib/products';
 import { useCart } from '../../components/CartProvider';
 import { LogoBar } from '../../components/TopBar';
 
@@ -34,7 +34,7 @@ export default function Danke() {
       </div>
       <h1>Danke für Deine Bestellung</h1>
       <p className="sub">
-        Wir haben Deine Auswahl erhalten. Bestellt wird gesammelt bis zum 01.01.2027, bezahlt wird später mit der Jugendleitung.
+        Wir haben Deine Auswahl erhalten. Bestellt wird gesammelt bis zum {DEADLINE}, bezahlt wird später mit der Jugendleitung.
       </p>
       <p className="sub" style={{ color: 'var(--accent)', fontWeight: 600 }}>
         Du bekommst keine Bestätigung per E-Mail. Deine Bestellung ist auf diesem Gerät gespeichert und unter „Meine Bestellungen“ jederzeit einsehbar.
