@@ -336,3 +336,10 @@ body:has(.login-page) .site-footer { margin-top: 0; }
 /* Hinweis nach "In den Warenkorb": schwebende Karte mit Rand rundum statt abgeschnittener Leiste */
 .sheet { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 20px; border-radius: var(--radius-card); border: 1px solid var(--color-line-dark-soft); }
 @media (min-width: 520px) { .sheet { bottom: 24px; } }
+
+/* Handy: weißer Grund statt Papier-Ton, Karten mit feiner Linie statt Flächenkontrast */
+@media (max-width: 640px) {
+  body { background: #fff; }
+  .filter-bar { background: #fff; }
+  .card, .line, .cart-total, .summary, .admin-stats div, .otable-wrap, .banner, .detail .tile { border: 1px solid var(--line); }
+}
