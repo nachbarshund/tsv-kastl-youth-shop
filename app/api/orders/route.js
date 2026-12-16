@@ -1,8 +1,9 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { isShopAuthed, isAdmin } from '../../../lib/auth';
 import { saveOrder, storageConfigured } from '../../../lib/orders';
 import { getProduct, cartName } from '../../../lib/products';
+import { sendOrderNotification } from '../../../lib/mail';
 
 const clean = (v, max) => String(v ?? '').trim().slice(0, max);
 
@@ -41,5 +42,14 @@ export async function POST(req) {
   } catch (e) {
     return NextResponse.json({ error: 'storage' }, { status: 503 });
   }
+  // Mail an die Shop-Adresse nach der Antwort verschicken. Ein Fehler beim Versand
+  // blockiert die Bestellung nicht, sie ist zu diesem Zeitpunkt schon gespeichert.
+  after(async () => {
+    try {
+      await sendOrderNotification(order);
+    } catch (e) {
+      console.error('order-notification-failed', order.id, e?.message);
+    }
+  });
   return NextResponse.json({ ok: true, order });
 }
