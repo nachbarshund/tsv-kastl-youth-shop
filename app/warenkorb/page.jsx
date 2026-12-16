@@ -22,27 +22,25 @@ export default function Warenkorb() {
         <>
           <div className="lines">
             {lines.map((l) => (
-              <div className="line" key={l.id + l.size}>
+              <div className="line cart-line" key={l.id + l.size}>
                 <div className="thumb"><ProductImage product={l.product} size={52} /></div>
-                <div className="line-main">
-                  <div className="row">
-                    <span className="t">{cartName(l.product)}</span>
-                    <span>{euro(l.product.price)}</span>
-                  </div>
-                  <span className="sub">Größe {l.size}</span>
-                  <div className="line-actions">
-                    <div className="stepper small">
-                      <button aria-label="Menge verringern" onClick={() => setQty(l.id, l.size, l.qty - 1)}>−</button>
-                      <span>{l.qty}</span>
-                      <button aria-label="Menge erhöhen" onClick={() => setQty(l.id, l.size, l.qty + 1)}>+</button>
-                    </div>
-                    <button className="link-btn" onClick={() => remove(l.id, l.size)}>Entfernen</button>
-                  </div>
+                <div className="line-info">
+                  <span className="t">{cartName(l.product)}</span>
+                  <span className="sub">Größe {l.size}{l.qty > 1 && l.product.price != null ? ` · je ${euro(l.product.price)}` : ''}</span>
                 </div>
+                <div className="line-qty">
+                  <div className="stepper small">
+                    <button aria-label="Menge verringern" onClick={() => setQty(l.id, l.size, l.qty - 1)}>−</button>
+                    <span>{l.qty}</span>
+                    <button aria-label="Menge erhöhen" onClick={() => setQty(l.id, l.size, l.qty + 1)}>+</button>
+                  </div>
+                  <button className="link-btn" onClick={() => remove(l.id, l.size)}>Entfernen</button>
+                </div>
+                <span className="line-price">{l.product.price != null ? euro(l.product.price * l.qty) : 'XX,XX €'}</span>
               </div>
             ))}
           </div>
-          <div className="footer-bar">
+          <div className="cart-total">
             <div className="row">
               <span className="total-label">Summe</span>
               <span className="total">{hasPrices ? euro(total) : 'XX,XX €'}</span>

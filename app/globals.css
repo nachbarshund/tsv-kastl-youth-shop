@@ -218,7 +218,9 @@ body:has(.login-page) { background: var(--color-ink); color: var(--color-paper);
 .login-page .error { color: #ff8a80; }
 
 /* Seitenübergang */
-.page-enter { display: flex; flex-direction: column; flex: 1; animation: page-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* fill-mode backwards: nach der Animation bleibt kein transform stehen. Sonst wird .page-enter
+   zum Bezugsrahmen für position:fixed und der Warenkorb-Hinweis klebt am Seitenende statt am Bildschirm. */
+.page-enter { display: flex; flex-direction: column; flex: 1; animation: page-in 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 @keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* Karten: sanftes Feedback */
@@ -314,3 +316,23 @@ body:has(.login-page) .site-footer { margin-top: 0; }
 @media (max-width: 370px) { .bar-action span { display: none; } .bar-action { width: 38px; padding: 0; justify-content: center; } }
 
 .order-detail .r.sum { border-top: 1px solid var(--field); padding-top: 10px; font-weight: 700; }
+
+/* Warenkorb: Bild | Name | Anzahl (Entfernen darunter) | Preis, Summe direkt darunter */
+.cart-line { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto 72px; grid-template-areas: "thumb info qty price"; align-items: center; gap: 8px 16px; }
+.cart-line .thumb { grid-area: thumb; }
+.line-info { grid-area: info; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.line-qty { grid-area: qty; display: flex; flex-direction: column; align-items: center; gap: 0; }
+.line-qty .link-btn { min-height: 32px; padding: 0; }
+.line-price { grid-area: price; text-align: right; font-weight: 600; font-size: 16px; white-space: nowrap; }
+@media (max-width: 560px) {
+  .cart-line { grid-template-columns: 72px minmax(0, 1fr) auto; grid-template-areas: "thumb info info" "thumb qty price"; align-items: start; }
+  .cart-line .thumb { width: 72px; height: 72px; }
+  .line-qty { flex-direction: row; gap: 12px; justify-self: start; }
+  .line-price { align-self: center; }
+}
+.cart-total { margin: 10px 16px 32px; padding: 18px 20px 20px; background: var(--color-card); border-radius: var(--radius-card); display: flex; flex-direction: column; gap: 14px; }
+.cart-total .row { align-items: baseline; }
+
+/* Hinweis nach "In den Warenkorb": schwebende Karte mit Rand rundum statt abgeschnittener Leiste */
+.sheet { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 20px; border-radius: var(--radius-card); border: 1px solid var(--color-line-dark-soft); }
+@media (min-width: 520px) { .sheet { bottom: 24px; } }
