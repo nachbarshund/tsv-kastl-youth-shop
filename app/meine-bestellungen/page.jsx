@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { BackBar } from '../../components/TopBar';
 import { euro } from '../../lib/products';
@@ -48,7 +47,7 @@ export default function MeineBestellungen() {
       {ready && orders.length === 0 && (
         <div className="empty">
           <p>Auf diesem Gerät gibt es noch keine Bestellung.</p>
-          <Link href="/" className="btn">Zum Katalog</Link>
+          <a href="/" className="btn">Zum Katalog</a>
         </div>
       )}
 

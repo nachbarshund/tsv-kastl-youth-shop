@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import { BackBar } from '../../components/TopBar';
 import ProductImage from '../../components/ProductImage';
 import { useCart } from '../../components/CartProvider';
@@ -17,7 +16,7 @@ export default function Warenkorb() {
       {ready && lines.length === 0 ? (
         <div className="empty">
           <p>Dein Warenkorb ist leer.</p>
-          <Link href="/" className="btn">Zum Katalog</Link>
+          <a href="/" className="btn">Zum Katalog</a>
         </div>
       ) : (
         <>
@@ -48,7 +47,7 @@ export default function Warenkorb() {
               <span className="total-label">Summe</span>
               <span className="total">{hasPrices ? euro(total) : 'XX,XX €'}</span>
             </div>
-            <Link href="/bestellung" className="btn">Zur Bestellung</Link>
+            <a href="/bestellung" className="btn">Zur Bestellung</a>
           </div>
         </>
       )}

@@ -222,11 +222,13 @@ body:has(.login-page) { background: var(--color-ink); color: var(--color-paper);
 @keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* Karten: sanftes Feedback */
-.card { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
-.card:hover { transform: translateY(-3px); }
-.card:active { transform: scale(0.98); }
+/* Nur das Bild bewegt sich, nie die ganze Karte: sonst landet ein Tipp am Rand
+   nach dem Schrumpfen neben dem Link und der Artikel öffnet sich nicht. */
+.card .tile { transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) { .card:hover .tile { transform: translateY(-3px); } }
 .btn, .size { transition: transform 120ms ease, background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
-.btn:active, .size:active { transform: scale(0.97); }
+.size:active { transform: scale(0.97); }
+.btn:active { opacity: 0.85; }
 
 /* Warenkorb-Icon */
 .cart-ico { display: inline-flex; transform-origin: 50% 80%; }
@@ -258,7 +260,7 @@ body:has(.login-page) { background: var(--color-ink); color: var(--color-paper);
 
 @media (prefers-reduced-motion: reduce) {
   .page-enter, .cart-ico.bump, .badge.pop { animation: none; }
-  .sheet, .sheet-backdrop, .card, .btn, .size { transition: none; }
+  .sheet, .sheet-backdrop, .card .tile, .btn, .size { transition: none; }
 }
 
 /* Footer: dunkles Band wie auf der Homepage */

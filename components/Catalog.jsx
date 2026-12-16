@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import Link from 'next/link';
 import ProductImage from './ProductImage';
 import { euro } from '../lib/products';
 
@@ -32,7 +31,7 @@ export default function Catalog({ products, groups }) {
             <h2 className="group-title">{g.label}</h2>
             <div className="grid">
               {list.map((p) => (
-                <Link key={p.id} href={`/produkt/${p.id}`} className="card">
+                <a key={p.id} href={`/produkt/${p.id}`} className="card">
                   <div className="tile">
                     <ProductImage product={p} size={96} showFlock />
                   </div>
@@ -40,7 +39,7 @@ export default function Catalog({ products, groups }) {
                     <div className="name">{p.name}</div>
                     <div className="price">{euro(p.price)}</div>
                   </div>
-                </Link>
+                </a>
               ))}
             </div>
           </section>

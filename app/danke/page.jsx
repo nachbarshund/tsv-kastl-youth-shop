@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { euro, DEADLINE } from '../../lib/products';
 import { useCart } from '../../components/CartProvider';
@@ -53,8 +52,8 @@ export default function Danke() {
           </div>
         </div>
       )}
-      <Link href="/meine-bestellungen" className="btn">Meine Bestellungen</Link>
-      <Link href="/" className="btn outline">Zurück zum Shop</Link>
+      <a href="/meine-bestellungen" className="btn">Meine Bestellungen</a>
+      <a href="/" className="btn outline">Zurück zum Shop</a>
     </main>
     </>
   );

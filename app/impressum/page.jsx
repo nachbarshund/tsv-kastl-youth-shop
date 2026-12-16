@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { LEGAL } from '../../lib/legal';
 
 export const metadata = { title: 'Impressum' };
@@ -19,7 +18,7 @@ export default function Impressum() {
       <p style={{ marginTop: 16 }}>
         Interner Shop für Mitglieder und Eltern der TSV-Kastl-Jugend. Bestellungen werden gesammelt, bezahlt wird nicht im Shop.
       </p>
-      <p style={{ marginTop: 24 }}><Link href="/">Zurück zum Shop</Link></p>
+      <p style={{ marginTop: 24 }}><a href="/">Zurück zum Shop</a></p>
     </div>
   );
 }

@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { BackBar } from '../../components/TopBar';
@@ -65,7 +64,7 @@ export default function Bestellung() {
         <BackBar title="Bestellung" href="/warenkorb" />
         <div className="empty">
           <p>Dein Warenkorb ist leer.</p>
-          <Link href="/" className="btn">Zum Katalog</Link>
+          <a href="/" className="btn">Zum Katalog</a>
         </div>
       </>
     );

@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import Link from 'next/link';
 import ProductImage from '../../../components/ProductImage';
 import { useCart } from '../../../components/CartProvider';
 import { euro } from '../../../lib/products';
@@ -77,7 +76,7 @@ export default function ProductView({ product }) {
             </div>
             <div className="sheet-actions">
               <button className="btn outline" onClick={close}>Weiter einkaufen</button>
-              <Link href="/warenkorb" className="btn">Zum Warenkorb</Link>
+              <a href="/warenkorb" className="btn">Zum Warenkorb</a>
             </div>
           </>
         )}
