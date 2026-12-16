@@ -312,3 +312,5 @@ body:has(.login-page) .site-footer { margin-top: 0; }
 .bar-action:disabled { opacity: 0.4; cursor: default; }
 .topbar-right .bar-action + .bar-action { margin-left: 4px; }
 @media (max-width: 370px) { .bar-action span { display: none; } .bar-action { width: 38px; padding: 0; justify-content: center; } }
+
+.order-detail .r.sum { border-top: 1px solid var(--field); padding-top: 10px; font-weight: 700; }

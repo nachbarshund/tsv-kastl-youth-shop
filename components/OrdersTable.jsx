@@ -48,6 +48,10 @@ export default function OrdersTable({ orders }) {
                           <span>{euro(i.price)}</span>
                         </div>
                       ))}
+                      <div className="r sum">
+                        <span>Gesamt</span>
+                        <span>{o.hasPrices ? euro(o.sum) : 'XX,XX €'}</span>
+                      </div>
                     </div>
                   </td>
                 </tr>
