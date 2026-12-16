@@ -1,4 +1,4 @@
-import { NextResponse, after } from 'next/server';
+import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { isShopAuthed, isAdmin } from '../../../lib/auth';
 import { saveOrder, storageConfigured } from '../../../lib/orders';
@@ -42,14 +42,13 @@ export async function POST(req) {
   } catch (e) {
     return NextResponse.json({ error: 'storage' }, { status: 503 });
   }
-  // Mail an die Shop-Adresse nach der Antwort verschicken. Ein Fehler beim Versand
-  // blockiert die Bestellung nicht, sie ist zu diesem Zeitpunkt schon gespeichert.
-  after(async () => {
-    try {
-      await sendOrderNotification(order);
-    } catch (e) {
-      console.error('order-notification-failed', order.id, e?.message);
-    }
-  });
+  // Mail an die Shop-Adresse. Ein Fehler beim Versand blockiert die Bestellung nicht,
+  // sie ist zu diesem Zeitpunkt schon gespeichert.
+  try {
+    const r = await sendOrderNotification(order);
+    if (r?.skipped) console.warn('order-notification-skipped: RESEND_API_KEY fehlt', order.id);
+  } catch (e) {
+    console.error('order-notification-failed', order.id, e?.message);
+  }
   return NextResponse.json({ ok: true, order });
 }
