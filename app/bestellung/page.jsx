@@ -111,38 +111,40 @@ export default function Bestellung() {
         <BackBar title="Abschließen" href="/warenkorb" />
         <Steps current={3} onGo={go} />
 
-        <section className="checkout-card">
-          <div className="review-head">
-            <h2>Artikel</h2>
-            <a className="edit-link" href="/warenkorb">Bearbeiten</a>
-          </div>
-          <div className="review-rows">
-            {lines.map((l) => (
-              <div className="r" key={l.id + l.size}>
-                <span>{l.qty}× {cartName(l.product)} · {l.size}</span>
-                <span>{l.product.price != null ? euro(l.product.price * l.qty) : 'XX,XX €'}</span>
-              </div>
-            ))}
-            <div className="r sum">
-              <span style={{ fontWeight: 600 }}>Gesamtsumme</span>
-              <span className="total">{hasPrices ? euro(total) : 'XX,XX €'}</span>
+        <div className="review-grid">
+          <section className="checkout-card">
+            <div className="review-head">
+              <h2>Artikel</h2>
+              <a className="edit-link" href="/warenkorb">Bearbeiten</a>
             </div>
-          </div>
-        </section>
+            <div className="review-rows">
+              {lines.map((l) => (
+                <div className="r" key={l.id + l.size}>
+                  <span>{l.qty}× {cartName(l.product)} · {l.size}</span>
+                  <span>{l.product.price != null ? euro(l.product.price * l.qty) : 'XX,XX €'}</span>
+                </div>
+              ))}
+              <div className="r sum">
+                <span style={{ fontWeight: 600 }}>Gesamtsumme</span>
+                <span className="total">{hasPrices ? euro(total) : 'XX,XX €'}</span>
+              </div>
+            </div>
+          </section>
 
-        <section className="checkout-card">
-          <div className="review-head">
-            <h2>Deine Daten</h2>
-            <button type="button" className="edit-link" onClick={() => go(2)}>Bearbeiten</button>
-          </div>
-          <dl className="review-data">
-            <dt>Name</dt><dd>{data.name}</dd>
-            <dt>E-Mail</dt><dd>{data.email}</dd>
-            <dt>Telefon</dt><dd>{data.phone}</dd>
-          </dl>
-        </section>
+          <section className="checkout-card">
+            <div className="review-head">
+              <h2>Deine Daten</h2>
+              <button type="button" className="edit-link" onClick={() => go(2)}>Bearbeiten</button>
+            </div>
+            <dl className="review-data">
+              <dt>Name</dt><dd>{data.name}</dd>
+              <dt>E-Mail</dt><dd>{data.email}</dd>
+              <dt>Telefon</dt><dd>{data.phone}</dd>
+            </dl>
+          </section>
+        </div>
 
-        <p className="note" style={{ margin: '16px 16px 0' }}>Bezahlt wird nicht im Shop, sondern später bei der Jugendleitung.</p>
+        <p className="pay-note"><Icon name="info" />Bezahlt wird nicht im Shop, sondern später bei der Jugendleitung.</p>
         {error && <p className="error" role="alert" style={{ margin: '10px 16px 0' }}>{error}</p>}
         <div className="cart-actions">
           <button type="button" className="btn outline" onClick={() => go(2)}><Icon name="arrow-left" />Zurück</button>
@@ -160,18 +162,23 @@ export default function Bestellung() {
       <Steps current={2} onGo={go} />
       <form ref={formRef} onSubmit={toReview} noValidate={false}>
         <section className="checkout-card">
-          <p className="hint note">Alle Felder mit * sind Pflicht.</p>
+          <div className="card-head">
+            <h2>Wer bestellt?</h2>
+            <p>Wir brauchen deine Daten nur für Rückfragen zur Bestellung. Alle Felder sind Pflicht.</p>
+          </div>
           <div className="field">
-            <label htmlFor="name">Vor- und Nachname *</label>
+            <label htmlFor="name">Vor- und Nachname</label>
             <input id="name" name="name" type="text" required placeholder="Max Mustermann" autoComplete="name" value={data.name} onChange={(e) => update('name', e.target.value)} />
           </div>
-          <div className="field">
-            <label htmlFor="email">E-Mail-Adresse *</label>
-            <input id="email" name="email" type="email" required placeholder="name@beispiel.de" autoComplete="email" value={data.email} onChange={(e) => update('email', e.target.value)} />
-          </div>
-          <div className="field">
-            <label htmlFor="phone">Telefonnummer *</label>
-            <input id="phone" name="phone" type="tel" required placeholder="0170 1234567" autoComplete="tel" value={data.phone} onChange={(e) => update('phone', e.target.value)} />
+          <div className="field-row">
+            <div className="field">
+              <label htmlFor="email">E-Mail-Adresse</label>
+              <input id="email" name="email" type="email" required placeholder="name@beispiel.de" autoComplete="email" value={data.email} onChange={(e) => update('email', e.target.value)} />
+            </div>
+            <div className="field">
+              <label htmlFor="phone">Telefonnummer</label>
+              <input id="phone" name="phone" type="tel" required placeholder="0170 1234567" autoComplete="tel" value={data.phone} onChange={(e) => update('phone', e.target.value)} />
+            </div>
           </div>
         </section>
         <div className="cart-actions">
