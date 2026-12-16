@@ -39,8 +39,8 @@ export function ShopBar({ admin = false }) {
   return (
     <header className="topbar">
       <Link href="/" className="brand">
-        <img src="/logo.png" alt="TSV Kastl Wappen" width="44" height="44" />
-        <span>Jugendshop</span>
+        <span className="crest"><img src="/logo.png" alt="TSV Kastl Wappen" width="40" height="40" /></span>
+        <span className="wordmark"><span className="wm-club">TSV Kastl </span><span className="wm"><span className="wm-club">- </span>Jugendshop</span></span>
       </Link>
       <div className="topbar-right">
         {admin && <Link href="/admin" className="admin-link">Admin</Link>}
@@ -79,7 +79,7 @@ export function BackBar({ title, href = '/', cart = false }) {
       <div className="topbar-right">
         {cart && <CartLink />}
         <Link href="/" className="bar-logo" aria-label="Zum Jugendshop">
-          <img src="/logo.png" alt="TSV Kastl Wappen" width="40" height="40" />
+          <span className="crest"><img src="/logo.png" alt="TSV Kastl Wappen" width="40" height="40" /></span>
         </Link>
       </div>
     </header>
@@ -90,8 +90,8 @@ export function LogoBar() {
   return (
     <header className="topbar">
       <Link href="/" className="brand">
-        <img src="/logo.png" alt="TSV Kastl Wappen" width="44" height="44" />
-        <span>Jugendshop</span>
+        <span className="crest"><img src="/logo.png" alt="TSV Kastl Wappen" width="40" height="40" /></span>
+        <span className="wordmark"><span className="wm-club">TSV Kastl </span><span className="wm"><span className="wm-club">- </span>Jugendshop</span></span>
       </Link>
     </header>
   );

@@ -29,7 +29,7 @@ export default function Catalog({ products, groups }) {
         if (!list.length) return null;
         return (
           <section key={g.id}>
-            <h2 style={{ margin: '20px 16px 8px', fontSize: 18 }}>{g.label}</h2>
+            <h2 className="group-title">{g.label}</h2>
             <div className="grid">
               {list.map((p) => (
                 <Link key={p.id} href={`/produkt/${p.id}`} className="card">

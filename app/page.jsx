@@ -12,9 +12,12 @@ export default async function Katalog() {
   return (
     <Gate>
       <ShopBar admin={admin} />
-      <div className="hero-card">
-        <span className="hero-label">Sammelbestellung bis</span>
-        <strong className="hero-date">{DEADLINE || 'Frist folgt'}</strong>
+      <section className="hero-card">
+        <span className="hero-label">Vereinskleidung · Sammelbestellung</span>
+        <h1 className="hero-title">
+          Bestellen bis
+          <span className="hero-date">{DEADLINE || 'Frist folgt'}</span>
+        </h1>
         <span className="hero-text">Wähle Größe und Artikel. Bestellt wird gesammelt, bezahlt wird später mit der Jugendleitung.</span>
         <div className="hero-logo">
           <img src="/logo.png" alt="" width="36" height="36" />
@@ -23,7 +26,8 @@ export default async function Katalog() {
             <span>Du musst nichts extra bestellen, die Beflockung ist im Preis enthalten.</span>
           </div>
         </div>
-      </div>
+        <span className="tilt hero-tilt" aria-hidden="true">Kinder · Eltern · Trainer</span>
+      </section>
       <Catalog products={PRODUCTS} groups={GROUPS} />
     </Gate>
   );

@@ -4,14 +4,15 @@ export default async function LoginPage({ searchParams }) {
   const sp = await searchParams;
   const error = sp?.error;
   return (
-    <main className="center">
+    <main className="center login-page">
       <div className="logo-disc">
         <img src="/logo.png" alt="TSV Kastl Wappen" />
       </div>
+      <span className="login-kicker">TSV Kastl · Jugend</span>
       <div>
-        <h1>Jugendshop</h1>
+        <h1>Jugend<span>shop</span></h1>
         <p className="sub" style={{ marginTop: 10 }}>
-          TSV Kastl · Sammelbestellung für Vereinskleidung der Jugend. Das Passwort bekommst Du von Deinem Trainer.
+          Sammelbestellung für Vereinskleidung der Jugend. Das Passwort bekommst Du von Deinem Trainer.
         </p>
       </div>
       <form className="login-form" method="POST" action="/api/login">
