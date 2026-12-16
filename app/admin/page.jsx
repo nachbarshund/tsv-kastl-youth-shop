@@ -44,15 +44,26 @@ export default async function Admin() {
 
   return (
     <>
-      <BackBar title="Admin" href="/" />
+      <BackBar
+        title="Admin"
+        href="/"
+        actions={
+          <>
+            <a href="/admin/export" className="bar-action" aria-label="CSV exportieren" title="CSV exportieren">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+              </svg>
+              <span>CSV</span>
+            </a>
+            <DeleteAllOrders count={error ? 0 : orders.length} />
+          </>
+        }
+      />
       {error && <p className="error" style={{ margin: '16px 20px 0' }} role="alert">{error}</p>}
       <div className="admin-stats">
         <div><strong>{orders.length}</strong><span>Bestellungen</span></div>
         <div><strong>{pieces}</strong><span>Teile</span></div>
         <div><strong>{euro(total)}</strong><span>Summe</span></div>
-      </div>
-      <div style={{ padding: '0 20px' }}>
-        <a href="/admin/export" className="btn outline" style={{ marginTop: 14 }}>CSV exportieren</a>
       </div>
 
       <h2 className="h2">Gesamt je Artikel und Größe</h2>
@@ -71,7 +82,6 @@ export default async function Admin() {
 
       <h2 className="h2">Alle Bestellungen</h2>
       <OrdersTable orders={rows} />
-      {!error && orders.length > 0 && <DeleteAllOrders count={orders.length} />}
       <div style={{ height: 24 }} />
     </>
   );

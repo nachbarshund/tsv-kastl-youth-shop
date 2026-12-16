@@ -302,3 +302,11 @@ body:has(.login-page) .site-footer { margin-top: 0; }
   .hero-logo strong { font-size: 13px; }
   .hero-logo span { display: none; }
 }
+
+/* Admin: kompakte Aktionen im Header (CSV, Löschen) */
+.bar-action { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px; border-radius: var(--radius-pill); border: 1.5px solid var(--color-line-dark); background: transparent; color: var(--color-paper); font: 600 13px var(--font-body); cursor: pointer; white-space: nowrap; }
+.bar-action:hover { background: var(--color-ink-raised); }
+.bar-action.danger { color: #ff8a80; border-color: #6b2a26; }
+.bar-action:disabled { opacity: 0.4; cursor: default; }
+.topbar-right .bar-action + .bar-action { margin-left: 4px; }
+@media (max-width: 370px) { .bar-action span { display: none; } .bar-action { width: 38px; padding: 0; justify-content: center; } }

@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useCart } from './CartProvider';
 
@@ -19,7 +18,7 @@ function CartLink() {
   }, [count, ready]);
 
   return (
-    <Link href="/warenkorb" className="icon-btn cart-link" aria-label={`Warenkorb, ${count} Artikel`}>
+    <a href="/warenkorb" className="icon-btn cart-link" aria-label={`Warenkorb, ${count} Artikel`}>
       <span key={bump} className={bump ? 'cart-ico bump' : 'cart-ico'}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M6 8h12l-1 12H7L6 8z" />
@@ -31,25 +30,25 @@ function CartLink() {
           {count}
         </span>
       )}
-    </Link>
+    </a>
   );
 }
 
 export function ShopBar({ admin = false }) {
   return (
     <header className="topbar">
-      <Link href="/" className="brand">
+      <a href="/" className="brand">
         <span className="crest"><img src="/logo.png" alt="TSV Kastl Wappen" width="40" height="40" /></span>
         <span className="wordmark"><span className="wm-club">TSV Kastl </span><span className="wm"><span className="wm-club">- </span>Jugendshop</span></span>
-      </Link>
+      </a>
       <div className="topbar-right">
-        {admin && <Link href="/admin" className="admin-link">Admin</Link>}
-        <Link href="/meine-bestellungen" className="icon-btn" aria-label="Meine Bestellungen" title="Meine Bestellungen">
+        {admin && <a href="/admin" className="admin-link">Admin</a>}
+        <a href="/meine-bestellungen" className="icon-btn" aria-label="Meine Bestellungen" title="Meine Bestellungen">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z" />
             <path d="M9 8h6M9 12h6" />
           </svg>
-        </Link>
+        </a>
         <CartLink />
         <form method="POST" action="/api/logout" style={{ display: 'flex' }}>
           <button type="submit" className="icon-btn logout-btn" aria-label="Abmelden" title="Abmelden">
@@ -65,22 +64,23 @@ export function ShopBar({ admin = false }) {
   );
 }
 
-export function BackBar({ title, href = '/', cart = false }) {
+export function BackBar({ title, href = '/', cart = false, actions = null }) {
   return (
     <header className="topbar">
       <div className="back-group">
-        <Link href={href} className="icon-btn" aria-label="Zurück">
+        <a href={href} className="icon-btn" aria-label="Zurück">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" />
           </svg>
-        </Link>
+        </a>
         {title && <h1 className="bar-title">{title}</h1>}
       </div>
       <div className="topbar-right">
+        {actions}
         {cart && <CartLink />}
-        <Link href="/" className="bar-logo" aria-label="Zum Jugendshop">
+        <a href="/" className="bar-logo" aria-label="Zum Jugendshop">
           <span className="crest"><img src="/logo.png" alt="TSV Kastl Wappen" width="40" height="40" /></span>
-        </Link>
+        </a>
       </div>
     </header>
   );
@@ -89,10 +89,10 @@ export function BackBar({ title, href = '/', cart = false }) {
 export function LogoBar() {
   return (
     <header className="topbar">
-      <Link href="/" className="brand">
+      <a href="/" className="brand">
         <span className="crest"><img src="/logo.png" alt="TSV Kastl Wappen" width="40" height="40" /></span>
         <span className="wordmark"><span className="wm-club">TSV Kastl </span><span className="wm"><span className="wm-club">- </span>Jugendshop</span></span>
-      </Link>
+      </a>
     </header>
   );
 }

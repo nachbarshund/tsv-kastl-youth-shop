@@ -18,7 +18,7 @@ export default async function Katalog() {
           Bestellen bis
           <span className="hero-date">{DEADLINE || 'Frist folgt'}</span>
         </h1>
-        <span className="hero-text">Wähle Größe und Artikel. Bestellt wird gesammelt, bezahlt wird später mit der Jugendleitung.</span>
+        <span className="hero-text">Wähle Größe und Artikel. Bestellt wird gesammelt, bezahlt wird später bei der Jugendleitung.</span>
         <div className="hero-logo">
           <img src="/logo.png" alt="" width="36" height="36" />
           <div>

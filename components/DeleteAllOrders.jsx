@@ -1,11 +1,10 @@
 'use client';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 
+// Kompakter Header-Button im Admin: alle Bestellungen löschen (mit Rückfrage).
 export default function DeleteAllOrders({ count }) {
-  const router = useRouter();
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
+  const empty = !count;
 
   async function onDelete() {
     const ok = window.confirm(
@@ -14,34 +13,29 @@ export default function DeleteAllOrders({ count }) {
     );
     if (!ok) return;
     setBusy(true);
-    setError(null);
     try {
       const res = await fetch('/api/admin/orders', { method: 'DELETE' });
       if (!res.ok) throw new Error();
-      router.refresh();
+      window.location.reload();
     } catch (e) {
-      setError('Löschen hat nicht geklappt. Bitte nochmal versuchen.');
-    } finally {
+      window.alert('Löschen hat nicht geklappt. Bitte nochmal versuchen.');
       setBusy(false);
     }
   }
 
   return (
-    <div style={{ padding: '28px 20px 0' }}>
-      <p className="note" style={{ marginBottom: 10 }}>
-        Für eine neue Sammelbestellung kannst Du hier alle Bestellungen zurücksetzen. Vorher am besten die{' '}
-        <a href="/admin/export" style={{ textDecoration: 'underline' }}>CSV exportieren</a>.
-      </p>
-      <button
-        type="button"
-        className="btn outline"
-        style={{ color: '#b3261e', borderColor: '#b3261e' }}
-        onClick={onDelete}
-        disabled={busy}
-      >
-        {busy ? 'Wird gelöscht …' : 'Alle Bestellungen löschen'}
-      </button>
-      {error && <p className="error" style={{ marginTop: 8 }} role="alert">{error}</p>}
-    </div>
+    <button
+      type="button"
+      className="bar-action danger"
+      onClick={onDelete}
+      disabled={busy || empty}
+      aria-label="Alle Bestellungen löschen"
+      title={empty ? 'Keine Bestellungen zum Löschen' : 'Alle Bestellungen löschen'}
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+      </svg>
+      <span>{busy ? 'Löscht …' : 'Löschen'}</span>
+    </button>
   );
 }

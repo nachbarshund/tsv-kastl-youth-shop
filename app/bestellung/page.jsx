@@ -104,7 +104,7 @@ export default function Bestellung() {
           <input id="phone" name="phone" type="tel" required placeholder="0170 1234567" autoComplete="tel" />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 8, paddingBottom: 32 }}>
-          <p className="note">Bezahlt wird nicht im Shop, sondern später mit der Jugendleitung.</p>
+          <p className="note">Bezahlt wird nicht im Shop, sondern später bei der Jugendleitung.</p>
           {error && <p className="error" role="alert">{error}</p>}
           <button type="submit" className="btn" disabled={busy}>{busy ? 'Wird gesendet …' : 'Bestellung abschicken'}</button>
         </div>
