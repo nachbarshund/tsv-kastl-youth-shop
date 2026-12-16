@@ -1,8 +1,12 @@
+import { redirect } from 'next/navigation';
+
 export const metadata = { title: 'Login' };
 
 export default async function LoginPage({ searchParams }) {
   const sp = await searchParams;
   const error = sp?.error;
+  // Link aus dem Flyer/QR-Code: /login?code=... meldet direkt an
+  if (sp?.code) redirect('/api/login?code=' + encodeURIComponent(String(sp.code)));
   return (
     <main className="center login-page">
       <div className="logo-disc">

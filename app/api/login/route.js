@@ -8,6 +8,19 @@ async function token(prefix, pw) {
     .join('');
 }
 
+// Direkt-Login per Link/QR-Code: /api/login?code=<Shop-Passwort>
+// Nur das Shop-Passwort, nie das Admin-Passwort. Danach ohne Code in der URL weiter zum Katalog.
+export async function GET(req) {
+  const given = String(new URL(req.url).searchParams.get('code') || '');
+  const pw = process.env.SHOP_PASSWORD || '';
+  if (!pw || given !== pw) {
+    return NextResponse.redirect(new URL('/login?error=1', req.url), 303);
+  }
+  const res = NextResponse.redirect(new URL('/', req.url), 303);
+  res.cookies.set('shop_auth', await token('jugendshop:', pw), { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 60 });
+  return res;
+}
+
 export async function POST(req) {
   const form = await req.formData();
   const given = String(form.get('password') || '');
