@@ -425,3 +425,8 @@ a.step-inner, button.step-inner { cursor: pointer; }
   .cart-box { padding-top: 6px; padding-bottom: 4px; }
   .field input { background: #F7F6F2; }
 }
+
+/* Lade-Animation */
+.spinner { width: 44px; height: 44px; border-radius: 50%; border: 4px solid var(--tint); border-top-color: var(--accent); animation: spin 800ms linear infinite; }
+.spinner.small { width: 18px; height: 18px; border-width: 2.5px; border-color: rgba(255,255,255,0.35); border-top-color: #fff; }
+@keyframes spin { to { transform: rotate(360deg); } }

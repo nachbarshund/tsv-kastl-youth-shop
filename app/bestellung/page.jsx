@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { BackBar } from '../../components/TopBar';
 import { useCart } from '../../components/CartProvider';
 import { getProduct, euro, cartName } from '../../lib/products';
@@ -13,7 +12,6 @@ const DATA_KEY = 'jugendshop-checkout';
 const EMPTY = { name: '', email: '', phone: '' };
 
 export default function Bestellung() {
-  const router = useRouter();
   const formRef = useRef(null);
   const [step, setStep] = useState(2);
   const [data, setData] = useState(EMPTY);
@@ -77,7 +75,8 @@ export default function Bestellung() {
       saveLocalOrder(order);
       // Warenkorb wird erst auf der Danke-Seite geleert, damit hier kein „leer"-Zustand aufblitzt
       setDone(true);
-      router.push('/danke');
+      // Volles Neuladen statt Client-Router: der blieb live an dieser Stelle hängen.
+      window.location.assign('/danke');
     } catch (err) {
       setBusy(false);
       setError('Die Bestellung konnte nicht gespeichert werden. Bitte versuch es gleich noch einmal. Dein Warenkorb bleibt erhalten.');
@@ -88,7 +87,7 @@ export default function Bestellung() {
     return (
       <>
         <BackBar title="Bestellung" href="/" />
-        <div className="empty"><p>Bestellung wird abgeschlossen …</p></div>
+        <div className="empty" role="status"><span className="spinner" aria-hidden="true" /><p>Bestellung wird abgeschlossen …</p></div>
       </>
     );
   }
@@ -149,7 +148,7 @@ export default function Bestellung() {
         <div className="cart-actions">
           <button type="button" className="btn outline" onClick={() => go(2)}><Icon name="arrow-left" />Zurück</button>
           <button type="button" className="btn" onClick={submit} disabled={busy}>
-            {busy ? 'Wird gesendet …' : <>Jetzt bestellen<Icon name="send" /></>}
+            {busy ? <><span className="spinner small" aria-hidden="true" />Wird gesendet …</> : <>Jetzt bestellen<Icon name="send" /></>}
           </button>
         </div>
       </>
