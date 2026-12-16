@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { isShopAuthed, isAdmin } from '../../../lib/auth';
 import { saveOrder, storageConfigured } from '../../../lib/orders';
 import { getProduct, cartName } from '../../../lib/products';
-import { sendOrderNotification } from '../../../lib/mail';
+import { sendOrderNotification, sendOrderConfirmation } from '../../../lib/mail';
 
 const clean = (v, max) => String(v ?? '').trim().slice(0, max);
 
@@ -42,13 +42,13 @@ export async function POST(req) {
   } catch (e) {
     return NextResponse.json({ error: 'storage' }, { status: 503 });
   }
-  // Mail an die Shop-Adresse. Ein Fehler beim Versand blockiert die Bestellung nicht,
-  // sie ist zu diesem Zeitpunkt schon gespeichert.
-  try {
-    const r = await sendOrderNotification(order);
-    if (r?.skipped) console.warn('order-notification-skipped: RESEND_API_KEY fehlt', order.id);
-  } catch (e) {
-    console.error('order-notification-failed', order.id, e?.message);
-  }
+  // Mails an die Shop-Adresse und an den Besteller. Ein Fehler beim Versand blockiert
+  // die Bestellung nicht, sie ist zu diesem Zeitpunkt schon gespeichert.
+  const results = await Promise.allSettled([sendOrderNotification(order), sendOrderConfirmation(order)]);
+  results.forEach((r, i) => {
+    const what = i === 0 ? 'order-notification' : 'order-confirmation';
+    if (r.status === 'rejected') console.error(`${what}-failed`, order.id, r.reason?.message);
+    else if (r.value?.skipped) console.warn(`${what}-skipped: RESEND_API_KEY fehlt`, order.id);
+  });
   return NextResponse.json({ ok: true, order });
 }

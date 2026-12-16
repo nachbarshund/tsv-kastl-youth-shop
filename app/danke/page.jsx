@@ -37,7 +37,7 @@ export default function Danke() {
         Wir haben Deine Auswahl erhalten. Bestellt wird gesammelt bis zum {DEADLINE}, bezahlt wird später bei der Jugendleitung.
       </p>
       <p className="sub" style={{ color: 'var(--accent)', fontWeight: 600 }}>
-        Du bekommst keine Bestätigung per E-Mail. Deine Bestellung ist auf diesem Gerät gespeichert und unter „Meine Bestellungen“ jederzeit einsehbar.
+        Du bekommst gleich eine Bestätigung per E-Mail. Deine Bestellung ist außerdem auf diesem Gerät gespeichert und unter „Meine Bestellungen“ jederzeit einsehbar.
       </p>
       {order && (
         <div className="summary">
