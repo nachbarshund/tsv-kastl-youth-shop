@@ -3,6 +3,7 @@ import { useState } from 'react';
 import ProductImage from '../../../components/ProductImage';
 import { useCart } from '../../../components/CartProvider';
 import { euro } from '../../../lib/products';
+import Icon from '../../../components/Icon';
 
 export default function ProductView({ product }) {
   const { add } = useCart();
@@ -50,7 +51,7 @@ export default function ProductView({ product }) {
 
         <div className="sticky-actions">
           <button className="btn" onClick={addToCart}>
-            In den Warenkorb
+            <Icon name="bag-plus" />In den Warenkorb
           </button>
         </div>
         {product.flock && (
@@ -75,8 +76,8 @@ export default function ProductView({ product }) {
               </div>
             </div>
             <div className="sheet-actions">
-              <button className="btn outline" onClick={close}>Weiter einkaufen</button>
-              <a href="/warenkorb" className="btn">Zum Warenkorb</a>
+              <button className="btn outline" onClick={close}><Icon name="arrow-left" />Weiter einkaufen</button>
+              <a href="/warenkorb" className="btn">Zum Warenkorb<Icon name="arrow-right" /></a>
             </div>
           </>
         )}

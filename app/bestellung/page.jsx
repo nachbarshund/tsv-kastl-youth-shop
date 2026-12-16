@@ -1,13 +1,22 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { BackBar } from '../../components/TopBar';
 import { useCart } from '../../components/CartProvider';
 import { getProduct, euro, cartName } from '../../lib/products';
 import { saveLocalOrder } from '../../lib/localOrders';
+import Icon from '../../components/Icon';
+import Steps from '../../components/Steps';
+
+// Eingegebene Daten bleiben im Tab erhalten, auch wenn man zum Warenkorb zurückspringt.
+const DATA_KEY = 'jugendshop-checkout';
+const EMPTY = { name: '', email: '', phone: '' };
 
 export default function Bestellung() {
   const router = useRouter();
+  const formRef = useRef(null);
+  const [step, setStep] = useState(2);
+  const [data, setData] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
@@ -16,14 +25,39 @@ export default function Bestellung() {
   const total = lines.reduce((s, l) => s + (l.product.price ?? 0) * l.qty, 0);
   const hasPrices = lines.length > 0 && lines.every((l) => l.product.price != null);
 
-  async function submit(e) {
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(DATA_KEY) || 'null');
+      if (saved) setData({ ...EMPTY, ...saved });
+    } catch (e) {}
+  }, []);
+
+  function update(field, value) {
+    setData((d) => {
+      const next = { ...d, [field]: value };
+      try { sessionStorage.setItem(DATA_KEY, JSON.stringify(next)); } catch (e) {}
+      return next;
+    });
+  }
+
+  function go(n) {
+    setError('');
+    setStep(n);
+    window.scrollTo({ top: 0 });
+  }
+
+  function toReview(e) {
     e.preventDefault();
+    if (!formRef.current?.reportValidity()) return;
+    go(3);
+  }
+
+  async function submit() {
     if (busy) return;
-    const f = new FormData(e.currentTarget);
     const payload = {
-      name: String(f.get('name') || '').trim(),
-      email: String(f.get('email') || '').trim(),
-      phone: String(f.get('phone') || '').trim(),
+      name: data.name.trim(),
+      email: data.email.trim(),
+      phone: data.phone.trim(),
       items: lines.map((l) => ({ id: l.id, size: l.size, qty: l.qty })),
     };
     setBusy(true);
@@ -38,6 +72,7 @@ export default function Bestellung() {
       const { order } = await res.json();
       try {
         localStorage.setItem('jugendshop-last-order', JSON.stringify(order));
+        sessionStorage.removeItem(DATA_KEY);
       } catch (err) {}
       saveLocalOrder(order);
       // Warenkorb wird erst auf der Danke-Seite geleert, damit hier kein „leer"-Zustand aufblitzt
@@ -64,7 +99,56 @@ export default function Bestellung() {
         <BackBar title="Bestellung" href="/warenkorb" />
         <div className="empty">
           <p>Dein Warenkorb ist leer.</p>
-          <a href="/" className="btn">Zum Katalog</a>
+          <a href="/" className="btn"><Icon name="arrow-left" />Zum Katalog</a>
+        </div>
+      </>
+    );
+  }
+
+  if (step === 3) {
+    return (
+      <>
+        <BackBar title="Abschließen" href="/warenkorb" />
+        <Steps current={3} onGo={go} />
+
+        <section className="checkout-card">
+          <div className="review-head">
+            <h2>Artikel</h2>
+            <a className="edit-link" href="/warenkorb">Bearbeiten</a>
+          </div>
+          <div className="review-rows">
+            {lines.map((l) => (
+              <div className="r" key={l.id + l.size}>
+                <span>{l.qty}× {cartName(l.product)} · {l.size}</span>
+                <span>{l.product.price != null ? euro(l.product.price * l.qty) : 'XX,XX €'}</span>
+              </div>
+            ))}
+            <div className="r sum">
+              <span style={{ fontWeight: 600 }}>Gesamtsumme</span>
+              <span className="total">{hasPrices ? euro(total) : 'XX,XX €'}</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="checkout-card">
+          <div className="review-head">
+            <h2>Deine Daten</h2>
+            <button type="button" className="edit-link" onClick={() => go(2)}>Bearbeiten</button>
+          </div>
+          <dl className="review-data">
+            <dt>Name</dt><dd>{data.name}</dd>
+            <dt>E-Mail</dt><dd>{data.email}</dd>
+            <dt>Telefon</dt><dd>{data.phone}</dd>
+          </dl>
+        </section>
+
+        <p className="note" style={{ margin: '16px 16px 0' }}>Bezahlt wird nicht im Shop, sondern später bei der Jugendleitung.</p>
+        {error && <p className="error" role="alert" style={{ margin: '10px 16px 0' }}>{error}</p>}
+        <div className="cart-actions">
+          <button type="button" className="btn outline" onClick={() => go(2)}><Icon name="arrow-left" />Zurück</button>
+          <button type="button" className="btn" onClick={submit} disabled={busy}>
+            {busy ? 'Wird gesendet …' : <>Jetzt bestellen<Icon name="send" /></>}
+          </button>
         </div>
       </>
     );
@@ -72,40 +156,27 @@ export default function Bestellung() {
 
   return (
     <>
-      <BackBar title="Bestellung" href="/warenkorb" />
-      <h2 className="h2">Deine Auswahl</h2>
-      <div className="summary">
-        {lines.map((l) => (
-          <div className="r" key={l.id + l.size}>
-            <span>{l.qty}× {cartName(l.product)} · {l.size}</span>
-            <span style={{ fontWeight: 500 }}>{euro(l.product.price)}</span>
+      <BackBar title="Deine Daten" href="/warenkorb" />
+      <Steps current={2} onGo={go} />
+      <form ref={formRef} onSubmit={toReview} noValidate={false}>
+        <section className="checkout-card">
+          <p className="hint note">Alle Felder mit * sind Pflicht.</p>
+          <div className="field">
+            <label htmlFor="name">Vor- und Nachname *</label>
+            <input id="name" name="name" type="text" required placeholder="Max Mustermann" autoComplete="name" value={data.name} onChange={(e) => update('name', e.target.value)} />
           </div>
-        ))}
-        <div className="r sum">
-          <span className="total-label" style={{ fontSize: 14 }}>Summe</span>
-          <span style={{ fontSize: 20, fontWeight: 700 }}>{hasPrices ? euro(total) : 'XX,XX €'}</span>
-        </div>
-      </div>
-
-      <form className="form" onSubmit={submit}>
-        <h2 className="h2" style={{ margin: 0 }}>Deine Daten</h2>
-        <p className="hint">Alle Felder mit * sind Pflicht.</p>
-        <div className="field">
-          <label htmlFor="name">Vor- und Nachname *</label>
-          <input id="name" name="name" type="text" required placeholder="Max Mustermann" autoComplete="name" />
-        </div>
-        <div className="field">
-          <label htmlFor="email">E-Mail-Adresse *</label>
-          <input id="email" name="email" type="email" required placeholder="name@beispiel.de" autoComplete="email" />
-        </div>
-        <div className="field">
-          <label htmlFor="phone">Telefonnummer *</label>
-          <input id="phone" name="phone" type="tel" required placeholder="0170 1234567" autoComplete="tel" />
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 8, paddingBottom: 32 }}>
-          <p className="note">Bezahlt wird nicht im Shop, sondern später bei der Jugendleitung.</p>
-          {error && <p className="error" role="alert">{error}</p>}
-          <button type="submit" className="btn" disabled={busy}>{busy ? 'Wird gesendet …' : 'Bestellung abschicken'}</button>
+          <div className="field">
+            <label htmlFor="email">E-Mail-Adresse *</label>
+            <input id="email" name="email" type="email" required placeholder="name@beispiel.de" autoComplete="email" value={data.email} onChange={(e) => update('email', e.target.value)} />
+          </div>
+          <div className="field">
+            <label htmlFor="phone">Telefonnummer *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="0170 1234567" autoComplete="tel" value={data.phone} onChange={(e) => update('phone', e.target.value)} />
+          </div>
+        </section>
+        <div className="cart-actions">
+          <a href="/warenkorb" className="btn outline"><Icon name="arrow-left" />Zurück</a>
+          <button type="submit" className="btn">Weiter<Icon name="arrow-right" /></button>
         </div>
       </form>
     </>

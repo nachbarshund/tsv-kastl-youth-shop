@@ -3,6 +3,8 @@ import { BackBar } from '../../components/TopBar';
 import ProductImage from '../../components/ProductImage';
 import { useCart } from '../../components/CartProvider';
 import { getProduct, euro, cartName } from '../../lib/products';
+import Icon from '../../components/Icon';
+import Steps from '../../components/Steps';
 
 export default function Warenkorb() {
   const { items, ready, setQty, remove } = useCart();
@@ -16,10 +18,11 @@ export default function Warenkorb() {
       {ready && lines.length === 0 ? (
         <div className="empty">
           <p>Dein Warenkorb ist leer.</p>
-          <a href="/" className="btn">Zum Katalog</a>
+          <a href="/" className="btn"><Icon name="arrow-left" />Zum Katalog</a>
         </div>
       ) : (
         <>
+          <Steps current={1} />
           <div className="cart-box">
             <div className="cart-head" aria-hidden="true">
               <span>Artikel</span>
@@ -50,8 +53,8 @@ export default function Warenkorb() {
             </div>
           </div>
           <div className="cart-actions">
-            <a href="/" className="btn outline">Zurück</a>
-            <a href="/bestellung" className="btn">Bestellung starten</a>
+            <a href="/" className="btn outline"><Icon name="arrow-left" />Zum Shop</a>
+            <a href="/bestellung" className="btn">Weiter<Icon name="arrow-right" /></a>
           </div>
         </>
       )}

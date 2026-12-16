@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { euro, DEADLINE } from '../../lib/products';
 import { useCart } from '../../components/CartProvider';
 import { LogoBar } from '../../components/TopBar';
+import Icon from '../../components/Icon';
 
 export default function Danke() {
   const [order, setOrder] = useState(null);
@@ -52,8 +53,8 @@ export default function Danke() {
           </div>
         </div>
       )}
-      <a href="/meine-bestellungen" className="btn">Meine Bestellungen</a>
-      <a href="/" className="btn outline">Zurück zum Shop</a>
+      <a href="/meine-bestellungen" className="btn"><Icon name="receipt" />Meine Bestellungen</a>
+      <a href="/" className="btn outline"><Icon name="arrow-left" />Zurück zum Shop</a>
     </main>
     </>
   );
