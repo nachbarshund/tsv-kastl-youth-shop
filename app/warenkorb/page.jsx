@@ -20,9 +20,14 @@ export default function Warenkorb() {
         </div>
       ) : (
         <>
-          <div className="lines">
+          <div className="cart-box">
+            <div className="cart-head" aria-hidden="true">
+              <span>Artikel</span>
+              <span className="h-qty">Anzahl</span>
+              <span className="h-price">Preis</span>
+            </div>
             {lines.map((l) => (
-              <div className="line cart-line" key={l.id + l.size}>
+              <div className="cart-line" key={l.id + l.size}>
                 <div className="thumb"><ProductImage product={l.product} size={52} /></div>
                 <div className="line-info">
                   <span className="t">{cartName(l.product)}</span>
@@ -39,13 +44,14 @@ export default function Warenkorb() {
                 <span className="line-price">{l.product.price != null ? euro(l.product.price * l.qty) : 'XX,XX €'}</span>
               </div>
             ))}
-          </div>
-          <div className="cart-total">
-            <div className="row">
-              <span className="total-label">Summe</span>
+            <div className="cart-sum">
+              <span>Gesamtsumme</span>
               <span className="total">{hasPrices ? euro(total) : 'XX,XX €'}</span>
             </div>
-            <a href="/bestellung" className="btn">Zur Bestellung</a>
+          </div>
+          <div className="cart-actions">
+            <a href="/" className="btn outline">Zurück</a>
+            <a href="/bestellung" className="btn">Bestellung starten</a>
           </div>
         </>
       )}
