@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { isAdmin } from '../../lib/auth';
+import { isAdmin, deleteKeyOk } from '../../lib/auth';
 import { listOrders, storageConfigured } from '../../lib/orders';
 import { euro, getProduct } from '../../lib/products';
 import { BackBar } from '../../components/TopBar';
@@ -11,8 +11,11 @@ export const metadata = { title: 'Admin', robots: { index: false, follow: false 
 
 const fmt = (iso) => new Date(iso).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'short', timeStyle: 'short' });
 
-export default async function Admin() {
+export default async function Admin({ searchParams }) {
   if (!(await isAdmin())) redirect('/login');
+  // Löschen-Button nur mit geheimem Schlüssel in der URL: /admin?loeschen=<ADMIN_DELETE_KEY>
+  const deleteKey = (await searchParams)?.loeschen;
+  const canDelete = deleteKeyOk(deleteKey);
 
   let orders = [];
   let error = null;
@@ -55,7 +58,7 @@ export default async function Admin() {
               </svg>
               <span>CSV</span>
             </a>
-            <DeleteAllOrders count={error ? 0 : orders.length} />
+            {canDelete && <DeleteAllOrders count={error ? 0 : orders.length} deleteKey={deleteKey} />}
           </>
         }
       />

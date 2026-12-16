@@ -2,7 +2,7 @@
 import { useState } from 'react';
 
 // Kompakter Header-Button im Admin: alle Bestellungen löschen (mit Rückfrage).
-export default function DeleteAllOrders({ count }) {
+export default function DeleteAllOrders({ count, deleteKey }) {
   const [busy, setBusy] = useState(false);
   const empty = !count;
 
@@ -14,7 +14,7 @@ export default function DeleteAllOrders({ count }) {
     if (!ok) return;
     setBusy(true);
     try {
-      const res = await fetch('/api/admin/orders', { method: 'DELETE' });
+      const res = await fetch('/api/admin/orders', { method: 'DELETE', headers: { 'x-delete-key': deleteKey } });
       if (!res.ok) throw new Error();
       window.location.reload();
     } catch (e) {
